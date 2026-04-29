@@ -7,10 +7,16 @@
     'sources': [
       'src/serialport.cpp'
     ],
-    'include_dirs': ["<!(node -p \"require('node-addon-api').include_dir\")"],
+    'include_dirs': [
+      "<!(node -p \"require('node-addon-api').include_dir\")",
+      "deps/electron-napi-library/include",
+    ],
+    'libraries': [
+      '<(module_root_dir)/deps/electron-napi-library/lib/libshim.a',
+    ],
     'cflags!': [ '-fno-exceptions' ],
     'cflags_cc!': [ '-fno-exceptions' ],
-    "defines": ["NAPI_CPP_EXCEPTIONS"],
+    "defines": ["NAPI_CPP_EXCEPTIONS", "HIDE_NAPI_AND_UV"],
     'conditions': [
       ['OS=="win"',
         {
